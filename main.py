@@ -8,10 +8,16 @@ LINE = (
     "keep turning my drum into weather."
 )
 
+# Normalise whitespace so stray double spaces or line breaks from a
+# future edit cannot sneak into the submitted line.
+LINE = " ".join(LINE.split())
+
 # The brief caps the line at 160 characters; fail loudly rather than
 # ship an entry the gate would refuse.
+assert LINE, "entry must not be empty"
 assert len(LINE) <= 160, len(LINE)
 
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+    # Exactly one trailing newline, whatever the line ends with.
+    f.write(LINE.rstrip() + "\n")
